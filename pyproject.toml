@@ -1,0 +1,19 @@
+[project]
+name = "md-to-pdf-converter"
+version = "0.1.0"
+description = "A generic Markdown to PDF converter"
+authors = [
+    {name = "Samuel"}
+]
+requires-python = ">=3.14"
+dependencies = [
+    "markdown>=3.6",
+    "playwright>=1.42.0"
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main"]
