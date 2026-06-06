@@ -1,3 +1,6 @@
 __pycache__
 .DS_Store
 *.pdf
+.venv
+build
+md_to_pdf_converter.egg-info

@@ -27,10 +27,6 @@ To keep the dependencies isolated, it is highly recommended to use a virtual env
      ```bash
      source .venv/bin/activate
      ```
-   - On **Windows**:
-     ```cmd
-     .venv\Scripts\activate
-     ```
 
 ## Installing Dependencies
 
