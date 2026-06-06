@@ -85,10 +85,11 @@ def build_html(md_text: str) -> str:
 """
 
 
-IGNORE_FILES = {"README.md"}
+IGNORE_FILES = {"README.md", "AGENTS.md"}
 
-async def convert_all_markdown() -> None:
-  md_files = [f for f in sorted(Path(".").glob("*.md")) if f.name not in IGNORE_FILES]
+async def convert_all_markdown(target_dir: str | None = None) -> None:
+  search_dir = Path(target_dir) if target_dir else Path(".")
+  md_files = [f for f in sorted(search_dir.glob("*.md")) if f.name not in IGNORE_FILES]
   if not md_files:
     print("Nenhum arquivo .md encontrado.")
     return
@@ -118,4 +119,7 @@ async def convert_all_markdown() -> None:
 
 
 if __name__ == "__main__":
-  run(convert_all_markdown())
+  import sys
+  directory = sys.argv[1] if len(sys.argv) > 1 else None
+  run(convert_all_markdown(directory))
+
