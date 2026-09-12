@@ -91,5 +91,5 @@ This project strictly enforces code standards using **Ruff** (linting and format
 - **Check a specific file**:
 
   ```bash
-  uv run ty check
+  uv run ty check main.py
   ```
