@@ -26,13 +26,27 @@ With `uv` installed, setting up the virtual environment and all dependencies (in
 
 ## Usage
 
-Place the `.md` files you wish to convert into the project's root folder and run:
+You can convert all Markdown files in a folder or target a specific `.md` file directly:
 
-```bash
-uv run python main.py
-```
+- **Convert a specific `.md` file**:
 
-The script will iterate over all `.md` files and generate their `.pdf` counterparts.
+  ```bash
+  uv run python main.py "/path/to/file.md"
+  ```
+
+- **Convert all `.md` files in a folder**:
+
+  ```bash
+  uv run python main.py "/path/to/folder"
+  ```
+
+- **Convert all `.md` files in the current directory**:
+
+  ```bash
+  uv run python main.py
+  ```
+
+The generated `.pdf` files are created alongside their corresponding `.md` files.
 
 ---
 

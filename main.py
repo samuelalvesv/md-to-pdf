@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from asyncio import run
 from pathlib import Path
 
@@ -74,7 +75,8 @@ a {
 
 def build_html(md_text: str) -> str:
     """Converte Markdown em um HTML completo pronto para impressão em PDF."""
-    body = markdown(md_text, extensions=["extra"])
+    cleaned_md = re.sub(r"<br\s*/?>\n", "\n", md_text, flags=re.IGNORECASE)
+    body = markdown(cleaned_md, extensions=["extra", "nl2br"])
     return f"""<!doctype html>
 <html>
   <head>
@@ -91,9 +93,20 @@ def build_html(md_text: str) -> str:
 IGNORE_FILES = {"README.md", "AGENTS.md"}
 
 
-async def convert_all_markdown(target_dir: str | None = None) -> None:
-    search_dir = Path(target_dir) if target_dir else Path()
-    md_files = [f for f in sorted(search_dir.glob("*.md")) if f.name not in IGNORE_FILES]
+async def convert_all_markdown(target: str | None = None) -> None:
+    target_path = Path(target) if target else Path()
+
+    if target_path.is_file():
+        if target_path.suffix.lower() != ".md":
+            print(f"O arquivo {target_path.name} não é um arquivo .md.")
+            return
+        md_files = [target_path]
+    elif target_path.is_dir():
+        md_files = [f for f in sorted(target_path.glob("*.md")) if f.name not in IGNORE_FILES]
+    else:
+        print(f"Caminho não encontrado: {target_path}")
+        return
+
     if not md_files:
         print("Nenhum arquivo .md encontrado.")
         return
@@ -125,5 +138,6 @@ async def convert_all_markdown(target_dir: str | None = None) -> None:
 if __name__ == "__main__":
     import sys
 
-    directory = sys.argv[1] if len(sys.argv) > 1 else None
-    run(convert_all_markdown(directory))
+    target_arg = sys.argv[1] if len(sys.argv) > 1 else None
+    run(convert_all_markdown(target_arg))
+
