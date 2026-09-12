@@ -3,12 +3,13 @@ name = "md-to-pdf-converter"
 version = "0.1.0"
 description = "A generic Markdown to PDF converter"
 authors = [
-    {name = "Samuel"}
+    {name = "Samuel Alves"}
 ]
+readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "markdown>=3.6",
-    "playwright>=1.42.0"
+    "playwright>=1.42.0",
 ]
 
 [build-system]
@@ -17,3 +18,33 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 py-modules = ["main"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.9.0",
+    "ty>=0.0.80",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort (organização de imports)
+    "UP",   # pyupgrade (sintaxe moderna de Python)
+    "B",    # flake8-bugbear (bugs comuns)
+    "SIM",  # flake8-simplify (simplificação de código)
+    "C4",   # flake8-comprehensions
+    "PTH",  # flake8-use-pathlib (força uso de Pathlib em vez de os.path)
+    "RUF",  # regras exclusivas do Ruff
+]
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.terminal]
+error-on-warning = true
+
