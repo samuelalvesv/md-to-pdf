@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 from asyncio import run
 from pathlib import Path
+
 from markdown import markdown
 from playwright.async_api import async_playwright
 
@@ -69,10 +71,11 @@ a {
 }
 """
 
+
 def build_html(md_text: str) -> str:
-  """Converte Markdown em um HTML completo pronto para impressão em PDF."""
-  body = markdown(md_text, extensions=["extra"])
-  return f"""<!doctype html>
+    """Converte Markdown em um HTML completo pronto para impressão em PDF."""
+    body = markdown(md_text, extensions=["extra"])
+    return f"""<!doctype html>
 <html>
   <head>
     <meta charset="utf-8">
@@ -87,39 +90,40 @@ def build_html(md_text: str) -> str:
 
 IGNORE_FILES = {"README.md", "AGENTS.md"}
 
+
 async def convert_all_markdown(target_dir: str | None = None) -> None:
-  search_dir = Path(target_dir) if target_dir else Path(".")
-  md_files = [f for f in sorted(search_dir.glob("*.md")) if f.name not in IGNORE_FILES]
-  if not md_files:
-    print("Nenhum arquivo .md encontrado.")
-    return
+    search_dir = Path(target_dir) if target_dir else Path()
+    md_files = [f for f in sorted(search_dir.glob("*.md")) if f.name not in IGNORE_FILES]
+    if not md_files:
+        print("Nenhum arquivo .md encontrado.")
+        return
 
-  async with async_playwright() as p:
-    browser = await p.chromium.launch()
-    page = await browser.new_page()
+    async with async_playwright() as p:
+        browser = await p.chromium.launch()
+        page = await browser.new_page()
 
-    for md_file in md_files:
-      md_path = md_file.resolve()
-      html = build_html(md_path.read_text(encoding="utf-8"))
-      await page.set_content(
-        html,
-        wait_until="networkidle",
-      )
+        for md_file in md_files:
+            md_path = md_file.resolve()
+            html = build_html(md_path.read_text(encoding="utf-8"))
+            await page.set_content(
+                html,
+                wait_until="networkidle",
+            )
 
-      pdf_path = md_path.with_suffix(".pdf")
-      await page.pdf(
-        path=str(pdf_path),
-        format="A4",
-        print_background=True,
-        margin={"top": "15mm", "bottom": "15mm", "left": "15mm", "right": "15mm"},
-      )
-      print(f"Gerado: {pdf_path.name}")
+            pdf_path = md_path.with_suffix(".pdf")
+            await page.pdf(
+                path=str(pdf_path),
+                format="A4",
+                print_background=True,
+                margin={"top": "15mm", "bottom": "15mm", "left": "15mm", "right": "15mm"},
+            )
+            print(f"Gerado: {pdf_path.name}")
 
-    await browser.close()
+        await browser.close()
 
 
 if __name__ == "__main__":
-  import sys
-  directory = sys.argv[1] if len(sys.argv) > 1 else None
-  run(convert_all_markdown(directory))
+    import sys
 
+    directory = sys.argv[1] if len(sys.argv) > 1 else None
+    run(convert_all_markdown(directory))

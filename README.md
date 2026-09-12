@@ -4,57 +4,78 @@ This project is a generic Markdown to PDF converter. It reads all `.md` files in
 
 ## Prerequisites
 
-- [Python 3.14.x](https://www.python.org/downloads/)
-- Playwright system dependencies
+- [Python >= 3.14](https://www.python.org/downloads/)
+- [uv](https://docs.astral.sh/uv/) (Astral package and project manager)
 
-## Creating a Virtual Environment (Python 3.14.x)
+## Setup
 
-To keep the dependencies isolated, it is highly recommended to use a virtual environment (`venv`). Follow these steps to set it up:
+With `uv` installed, setting up the virtual environment and all dependencies (including dev tools) is done in a single command:
 
-1. **Open your terminal** and navigate to the project directory:
+1. **Install dependencies and create virtual environment**:
+
    ```bash
-   cd /path/to/project
+   uv sync
    ```
 
-2. **Create the virtual environment** using Python 3.14:
+2. **Install Playwright browser binaries**:
+   The script requires Chromium to render the PDFs:
+
    ```bash
-   python3.14 -m venv .venv
-   ```
-   *(If your default python command is already 3.14, you can just use `python -m venv .venv`)*
-
-3. **Activate the virtual environment**:
-   - On **macOS and Linux**:
-     ```bash
-     source .venv/bin/activate
-     ```
-
-## Installing Dependencies
-
-With your virtual environment activated, you can install the dependencies listed in the `pyproject.toml` file.
-
-1. **Upgrade `pip`** (recommended):
-   ```bash
-   pip install --upgrade pip
-   ```
-
-2. **Install the Python packages**:
-   ```bash
-   pip install .
-   ```
-   *(Alternatively, you can run `pip install markdown playwright`)*
-
-2. **Install Playwright browsers**:
-   The script requires Chromium to render the PDFs. Install it by running:
-   ```bash
-   playwright install chromium
+   uv run playwright install chromium
    ```
 
 ## Usage
 
-Simply place the `.md` files you wish to convert into the project's root folder and run the script:
+Place the `.md` files you wish to convert into the project's root folder and run:
 
 ```bash
-python main.py
+uv run python main.py
 ```
 
 The script will iterate over all `.md` files and generate their `.pdf` counterparts.
+
+---
+
+## Code Quality & Verification (Astral Stack)
+
+This project strictly enforces code standards using **Ruff** (linting and formatting) and **Ty** (static type checking).
+
+### 1. Linting & Formatting (Ruff)
+
+- **Check for lint errors**:
+
+  ```bash
+  uv run ruff check .
+  ```
+
+- **Automatically fix lint errors**:
+
+  ```bash
+  uv run ruff check --fix .
+  ```
+
+- **Format code**:
+
+  ```bash
+  uv run ruff format .
+  ```
+
+- **Check formatting without modifying files**:
+
+  ```bash
+  uv run ruff format --check .
+  ```
+
+### 2. Type Checking (Ty)
+
+- **Run strict type checking**:
+
+  ```bash
+  uv run ty check
+  ```
+
+- **Check a specific file**:
+
+  ```bash
+  uv run ty check
+  ```
